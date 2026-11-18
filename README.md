@@ -2,6 +2,8 @@
 
 > Card game de duelo em turnos com sistema de tipos e IA adversária, construído com Angular 21.
 
+🎮 **[Jogue agora: jikstra-cards-angular.vercel.app](https://jikstra-cards-angular.vercel.app)**
+
 ![Tela de Login](./screenshots/login.png)
 ![Gameplay](./screenshots/gameplay.png)
 
