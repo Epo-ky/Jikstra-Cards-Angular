@@ -18,7 +18,7 @@ Estado atual (lido do código em 06/12/2026):
 
 ## Fase 1 — Arrumar a base
 
-### HU-01 — Unificar o modelo de carta
+### HU-01 — Unificar o modelo de carta ✅ (feita, aguardando commit)
 **Como** desenvolvedor, **quero** uma única definição de `Card` **para** não ter três versões divergentes.
 
 Critérios de aceite:
