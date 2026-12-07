@@ -1,6 +1,7 @@
 import { Injectable, ChangeDetectorRef } from '@angular/core';
 import { Card } from './models/card.model';
 import { DeckService } from './deck.service';
+import { resolverCombate } from './engine/combate';
 
 export type FaseAtual = 'draw' | 'magic' | 'main' | 'battle' | 'end';
 
@@ -340,45 +341,19 @@ export class GameService {
   // ========================================================
 
   resolverCombate(cartaJ: Card, cartaE: Card) {
-    const tipoJ = cartaJ.tipo;
-    const tipoE = cartaE.tipo;
-    let jogadorVenceu = false;
-    let empate = false;
+    const resultado = resolverCombate(cartaJ, cartaE, {
+      dobro: this.dobrarAtributoAtivo,
+      sabotagem: this.sabotagemAtiva,
+    });
 
-    if (tipoJ === tipoE) {
-      let valorJ = 0, valorE = 0;
-      if (tipoJ === 'força')      { valorJ = cartaJ.strong;       valorE = cartaE.strong; }
-      if (tipoJ === 'velocidade') { valorJ = cartaJ.speed;        valorE = cartaE.speed; }
-      if (tipoJ === 'magia')      { valorJ = cartaJ.intelligence; valorE = cartaE.intelligence; }
-
-      if (this.dobrarAtributoAtivo) valorJ *= 2;
-      if (this.sabotagemAtiva) valorE = Math.floor(valorE / 2);
-
-      if (valorJ > valorE) jogadorVenceu = true;
-      else if (valorJ === valorE) empate = true;
-
-      this.mensagemBatalha = empate
-        ? '⚖️ EMPATE!'
-        : jogadorVenceu
-          ? `🏆 Vitória! ${tipoJ} (${valorJ}) > (${valorE})`
-          : `💀 Derrota! ${tipoE} (${valorE}) > (${valorJ})`;
-    } else {
-      const vence = (tipoJ === 'velocidade' && tipoE === 'magia') ||
-                    (tipoJ === 'magia'      && tipoE === 'força')  ||
-                    (tipoJ === 'força'      && tipoE === 'velocidade');
-      jogadorVenceu = vence;
-      this.mensagemBatalha = vence
-        ? `🏆 VENCEU! ${tipoJ} bate ${tipoE}`
-        : `💀 PERDEU! ${tipoE} bate ${tipoJ}`;
-    }
+    this.mensagemBatalha = resultado.mensagem;
 
     this.dobrarAtributoAtivo = false;
     this.sabotagemAtiva = false;
     this.espelhoAtivo = false;
 
-    if (!empate) {
-      jogadorVenceu ? this.vidaInimigo -= this.DANO_DERROTA : this.vidaJogador -= this.DANO_DERROTA;
-    }
+    if (resultado.vencedor === 'jogador') this.vidaInimigo -= this.DANO_DERROTA;
+    else if (resultado.vencedor === 'oponente') this.vidaJogador -= this.DANO_DERROTA;
   }
 
   checkFimDeJogo() {

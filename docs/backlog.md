@@ -31,7 +31,7 @@ Critérios de aceite:
 
 O que aprender: organização de modelos em TypeScript, union types.
 
-### HU-02 — Separar regras de jogo da tela
+### HU-02 — Separar regras de jogo da tela ✅
 **Como** desenvolvedor, **quero** que as regras de combate sejam funções puras, sem timers nem estado de tela, **para** conseguir testá-las.
 
 Critérios de aceite:
@@ -62,6 +62,9 @@ Critérios de aceite:
 - Ao terminar o jogo, nenhum timer continua disparando fases.
 
 ---
+
+## Decisões em aberto
+- **Jogar sozinho quando o jogador fica parado:** hoje, passados 30s, o jogo escolhe uma carta aleatória pelo jogador. Alternativas: manter, perder a rodada, ou pedir confirmação. Evandro vai decidir (relacionado à HU-03/HU-04).
 
 ## Fase 2 — Deixar o jogo mais interessante
 
