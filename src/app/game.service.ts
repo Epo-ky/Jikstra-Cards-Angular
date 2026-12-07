@@ -1,5 +1,5 @@
 import { Injectable, ChangeDetectorRef } from '@angular/core';
-import { Card } from './card/card';
+import { Card } from './models/card.model';
 import { DeckService } from './deck.service';
 
 export type FaseAtual = 'draw' | 'magic' | 'main' | 'battle' | 'end';

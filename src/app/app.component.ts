@@ -1,6 +1,7 @@
 import { Component, HostListener, ChangeDetectorRef, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent, Card } from './card/card';
+import { CardComponent } from './card/card';
+import { Card } from './models/card.model';
 import { GameService } from './game.service';
 
 @Component({

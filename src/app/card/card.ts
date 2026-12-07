@@ -1,16 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-export interface Card {
-  nome: string;
-  descricao: string;
-  strong: number;
-  speed: number;
-  intelligence: number;
-  imagemUrl: string;
-  tipo: 'força' | 'velocidade' | 'magia' | 'magica';
-  efeito?: 'cura' | 'cura maior' | 'espelho' | 'dobro' | 'burn' | 'sabotagem';
-}
+import { Card } from '../models/card.model';
 
 @Component({
   selector: 'app-card',

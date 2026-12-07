@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Card } from './card/card';
+import { Card } from './models/card.model';
 
 @Injectable({ providedIn: 'root' })
 export class DeckService {
