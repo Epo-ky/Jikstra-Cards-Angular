@@ -37,10 +37,9 @@ export interface Card {
         <div class="card-image" [style.backgroundImage]="'url(' + cardData.imagemUrl + ')'">
           <div class="spell-icon" *ngIf="cardData.tipo === 'magica'">
             {{ cardData.efeito === 'cura' ? '💚' : cardData.efeito === 'cura maior' ? '❤️' : cardData.efeito === 'espelho' ? '🪞' : cardData.efeito === 'dobro' ? '⚡' : cardData.efeito === 'burn' ? '🔥' : '' }}
+          </div>
         </div>
 
-        </div>
-        <div class="card-image" [style.backgroundImagem]="'url(' + cardData.imagemUrl + ')'">
         <div class="card-body">
           <p>{{ cardData.descricao }}</p>
         </div>

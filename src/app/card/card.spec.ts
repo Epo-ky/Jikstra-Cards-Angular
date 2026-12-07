@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-<<<<<<< HEAD
 import { CardComponent } from './card';
 
 describe('CardComponent', () => {
@@ -25,30 +24,15 @@ describe('CardComponent', () => {
       tipo: 'força'
     };
     fixture.detectChanges();
-=======
-import { Card } from './card';
-
-describe('Card', () => {
-  let component: Card;
-  let fixture: ComponentFixture<Card>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Card]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(Card);
-    component = fixture.componentInstance;
->>>>>>> f6c6154836f6082cf0377f1f787c3a4c17b7a610
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-<<<<<<< HEAD
+
+  it('should mostrar o nome da carta', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.card-name')?.textContent).toContain('Teste');
+  });
 });
-=======
-});
->>>>>>> f6c6154836f6082cf0377f1f787c3a4c17b7a610

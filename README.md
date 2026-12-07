@@ -65,10 +65,10 @@ ng test
 
 ## Estrutura
 
-src/
-└── app/
-├── app.component.ts   # Lógica principal: fases, combate, IA, deck
-├── app.component.html # Template do jogo e tela de login
-├── app.component.scss # Estilos
-└── card/
-└── card.ts        # Componente e interface de carta
+```
+src/app/
+├── game.service.ts       # Regras do jogo: fases, combate, IA, mágicas
+├── deck.service.ts       # Cartas, deck e embaralhamento
+├── app.component.*       # Tela: login, mesa e debug
+└── card/card.ts          # Componente e interface Card
+```
